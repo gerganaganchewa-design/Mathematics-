@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гергана Ганчева | Подготовка за НВО 7 клас</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* --- Дизайн --- */
+:root {
+--primary-color: #FF8C66;
+--secondary-color: #FFC857;
+--text-dark: #2D3436;
+--text-light: #636E72;
+--bg-color: #FFFDF9;
+--white: #FFFFFF;
+--shadow: 0 10px 30px rgba(0,0,0,0.08);
+--transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Open Sans', sans-serif; background-color: var(--bg-color); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; font-weight: 700; color: var(--text-dark); }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.btn {
+display: inline-block;
+padding: 12px 32px;
+border-radius: 50px;
+font-weight: 700;
+cursor: pointer;
+transition: var(--transition);
+border: none;
+font-family: 'Nunito', sans-serif;
+text-align: center;
+}
+
+.btn-primary { background-color: var(--primary-color); color: var(--white); box-shadow: 0 4px 15px rgba(255, 140, 102, 0.4); }
+.btn-primary:hover { background-color: #ff7a54; transform: translateY(-3px); }
+
+.btn-outline { border: 2px solid var(--primary-color); color: var(--primary-color); background: transparent; }
+.btn-outline:hover { background-color: var(--primary-color); color: var(--white); }
+
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; }
+.section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 3rem; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* Анимации */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Header */
+header { background-color: rgba(255, 253, 249, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.05); padding: 15px 0; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a:hover { color: var(--primary-color); }
+.mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+/* Hero */
+#hero { padding: 160px 0 100px; display: flex; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #fff 0%, #FFF4EC 100%); position: relative; overflow: hidden; }
+.bg-circle { position: absolute; border-radius: 50%; background: var(--primary-color); opacity: 0.05; z-index: 0; animation: float 6s ease-in-out infinite; }
+.c1 { width: 300px; height: 300px; top: -50px; right: -50px; }
+.c2 { width: 150px; height: 150px; bottom: 50px; left: -30px; animation-delay: 2s; }
+@keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0); } }
+
+.hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; z-index: 1; }
+.hero-text h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; }
+.hero-text h1 span { color: var(--primary-color); }
+.hero-text p { font-size: 1.2rem; color: var(--text-light); margin-bottom: 30px; }
+.hero-image img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); transform: rotate(2deg); transition: transform 0.5s ease; }
+.hero-image:hover img { transform: rotate(0deg) scale(1.02); }
+
+/* About */
+#about { padding: 100px 0; background-color: var(--white); }
+.about-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+.about-img { position: relative; }
+.about-img img { width: 100%; border-radius: 15px; box-shadow: var(--shadow); height: 550px; object-fit: cover; }
+.experience-badge { position: absolute; bottom: -20px; right: -20px; background: var(--secondary-color); color: var(--text-dark); padding: 20px; border-radius: 15px; font-weight: 700; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transform: rotate(-5deg); }
+.quote-box { background-color: #FFF4EC; padding: 20px; border-left: 4px solid var(--primary-color); margin: 20px 0; font-style: italic; color: var(--text-dark); border-radius: 0 10px 10px 0; }
+
+/* Benefits */
+#benefits { padding: 100px 0; background-color: var(--bg-color); }
+.benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.benefit-card { background: var(--white); padding: 40px 30px; border-radius: 20px; text-align: center; box-shadow: var(--shadow); transition: var(--transition); border-bottom: 4px solid transparent; }
+.benefit-card:hover { transform: translateY(-10px); border-bottom: 4px solid var(--primary-color); }
+.icon-box { width: 70px; height: 70px; background-color: #FFF4EC; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; font-size: 1.8rem; color: var(--primary-color); transition: var(--transition); }
+.benefit-card:hover .icon-box { background-color: var(--primary-color); color: var(--white); }
+
+/* Testimonials */
+#testimonials { padding: 100px 0; background: var(--white); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.testimonial-card { background-color: var(--bg-color); padding: 30px; border-radius: 15px; }
+.stars { color: var(--secondary-color); margin-bottom: 15px; }
+.client-info { display: flex; align-items: center; margin-top: 20px; }
+.client-avatar { width: 50px; height: 50px; border-radius: 50%; margin-right: 15px; object-fit: cover; }
+
+/* Contact */
+#contact { padding: 100px 0; background: linear-gradient(135deg, #FF8C66 0%, #FFB347 100%); color: var(--white); }
+#contact .section-title, #contact .section-subtitle { color: var(--white); }
+.contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; background: var(--white); padding: 50px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+.contact-info h3 { color: var(--text-dark); margin-bottom: 20px; }
+.info-item { display: flex; align-items: center; margin-bottom: 20px; color: var(--text-dark); font-size: 1.1rem; }
+.info-item a { color: var(--text-dark); text-decoration: underline; text-decoration-color: var(--primary-color); }
+.info-item i { width: 40px; height: 40px; background-color: #FFF4EC; color: var(--primary-color); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-right: 15px; }
+.contact-form { display: flex; flex-direction: column; gap: 15px; }
+.form-group input, .form-group textarea { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; font-family: inherit; font-size: 1rem; }
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); background-color: #FFFDF9; }
+
+/* Toast */
+.toast { position: fixed; bottom: 30px; right: 30px; background-color: #2ecc71; color: white; padding: 15px 25px; border-radius: 10px; transform: translateY(100px); opacity: 0; transition: all 0.5s; z-index: 2000; display: flex; align-items: center; gap: 10px; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* Footer */
+footer { background-color: var(--text-dark); color: var(--white); padding: 30px 0; text-align: center; }
+.social-links { margin-bottom: 15px; }
+.social-links a { color: var(--white); font-size: 1.2rem; margin: 0 10px; transition: var(--transition); }
+.social-links a:hover { color: var(--primary-color); }
+
+/* Responsive */
+@media (max-width: 992px) {
+.hero-content { grid-template-columns: 1fr; text-align: center; }
+.hero-text h1 { font-size: 2.8rem; }
+.about-wrapper { grid-template-columns: 1fr; }
+.contact-container { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+.nav-links { position: fixed; top: 70px; right: -100%; background-color: var(--white); height: calc(100vh - 70px); width: 100%; flex-direction: column; justify-content: center; align-items: center; transition: 0.4s; }
+.nav-links.active { right: 0; }
+.mobile-menu-btn { display: block; }
+.about-img img { height: 400px; }
+.experience-badge { right: 50%; left: 50%; transform: translateX(-50%) rotate(-5deg); bottom: -25px; width: 80%; }
+}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"><i class="fas fa-check-circle"></i><span>Благодаря за съобщението!</span></div>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo"><i class="fas fa-shapes"></i><span>Математика с усмивка</span></div>
+<ul class="nav-links" id="navLinks">
+<li><a href="#hero" onclick="toggleMenu()">Начало</a></li>
+<li><a href="#about" onclick="toggleMenu()">За мен</a></li>
+<li><a href="#benefits" onclick="toggleMenu()">Ползи</a></li>
+<li><a href="#testimonials" onclick="toggleMenu()">Отзиви</a></li>
+<li><a href="#contact" class="btn btn-primary" onclick="toggleMenu()">Запиши час</a></li>
+</ul>
+<div class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="hero">
+<div class="bg-circle c1"></div><div class="bg-circle c2"></div>
+<div class="container hero-content">
+<div class="hero-text reveal">
+<h1>Математика с <br><span>Гергана Ганчева</span></h1>
+<p>Подготовка за НВО 7 клас с подход, който изгражда увереност. Понятливо, търпеливо и с усмивка.</p>
+<a href="#contact" class="btn btn-primary">Свържи се с мен</a>
+<a href="#about" class="btn btn-outline" style="margin-left: 10px;">Научи повече</a>
+</div>
+<div class="hero-image reveal">
+<img src="https://picsum.photos/seed/studentmath/600/450" alt="Усмихнато учениче">
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="about-wrapper">
+<div class="about-img reveal">
+<img src="gergana.jpg" alt="Гергана Ганчева" onerror="this.src='https://picsum.photos/seed/teacherwoman/500/600';">
+<div class="experience-badge"><span style="font-size: 2rem; display: block;">12</span> години опит</div>
+</div>
+<div class="about-text reveal">
+<h2>Разбирам, защото съм била там</h2>
+<p>Здравейте! Аз съм <strong>Гергана Ганчева</strong>. Съм тук, за да Ви кажа едно: не е нужно да сте гении или отличници, за да се справите на НВО.</p>
+<div class="quote-box">"Като дете не получавах само шестици. Знам колко е тежко, когато числата се заплитат."</div>
+<p>Моят професионален път от 12 години е посветен на това да превръща страха в знание. Разбирам емоционалното напрежение на учениците и работим върху него заедно.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="benefits">
+<div class="container">
+<h2 class="section-title reveal">Какво предлагам?</h2>
+<div class="benefits-grid">
+<div class="benefit-card reveal">
+<div class="icon-box"><i class="fas fa-heart"></i></div>
+<h3>Емпатичен подход</h3><p>Виждам детето, а не само оценката.</p>
+</div>
+<div class="benefit-card reveal">
+<div class="icon-box"><i class="fas fa-brain"></i></div>
+<h3>Преодоляване на блокажа</h3><p>Работим върху математическата тревожност.</p>
+</div>
+<div class="benefit-card reveal">
+<div class="icon-box"><i class="fas fa-file-signature"></i></div>
+<h3>Подготовка за НВО</h3><p>Стратегии за работа в час и решаване на тестове.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="testimonials">
+<div class="container">
+<h2 class="section-title reveal">Отзиви</h2>
+<div class="testimonial-grid">
+<div class="testimonial-card reveal">
+<div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+<p>"Синът ми мразеше математика. След курса с Гергана, той за пръв път влезе с усмивка на изпит."</p>
+<div class="client-info">
+<img src="https://picsum.photos/seed/mom2/50/50" class="client-avatar"><div class="client-name"><h4>Мария П.</h4><span>Майка на 7-класник</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<h2 class="section-title reveal">Свържете се с мен</h2>
+<div class="contact-container reveal">
+<div class="contact-info">
+<h3>Контакти</h3>
+<div class="info-item"><i class="fas fa-phone-alt"></i><a href="tel:+359896702896">0896 702 896</a></div>
+<div class="info-item"><i class="fas fa-envelope"></i><a href="mailto:Gergana.ganchewa@gmail.com">Gergana.ganchewa@gmail.com</a></div>
+<div class="info-item"><i class="fas fa-user-graduate"></i><span>Гергана Ганчева</span></div>
+</div>
+<form class="contact-form" id="contactForm">
+<div class="form-group"><input type="text" placeholder="Вашето име" required></div>
+<div class="form-group"><input type="text" placeholder="Име на ученика" required></div>
+<div class="form-group"><textarea rows="4" placeholder="Вашето съобщение..." required></textarea></div>
+<button type="submit" class="btn btn-primary" style="width: 100%; border:none;">Изпрати съобщение</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="social-links">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+<p>&copy; 2023 Гергана Ганчева. Всички права запазени.</p>
+</div>
+</footer>
+
+<script>
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+document.addEventListener('DOMContentLoaded', () => {
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('active'); observer.unobserve(e.target); }});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+});
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+e.preventDefault();
+const btn = e.target.querySelector('button');
+const originalText = btn.innerText;
+btn.innerText = 'Изпращане...';
+btn.disabled = true;
+setTimeout(() => {
+document.getElementById('toast').classList.add('show');
+e.target.reset();
+btn.innerText = originalText;
+btn.disabled = false;
+setTimeout(() => document.getElementById('toast').classList.remove('show'), 4000);
+}, 1000);
+});
+</script>
+</body>
+</html>
